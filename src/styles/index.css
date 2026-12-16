@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-white font-body text-ink-900 antialiased;
+    line-height: 1.75;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-bold leading-tight text-ink-900;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-[3px] ring-green-500/60 ring-offset-2;
+  }
+
+  ::selection {
+    @apply bg-green-100 text-green-900;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-container px-5;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3 font-semibold
+           transition-all duration-200 ease-out;
+  }
+
+  .btn-primary {
+    @apply btn bg-green-700 text-white shadow-card hover:-translate-y-0.5 hover:bg-green-800 hover:shadow-lift;
+  }
+
+  .btn-accent {
+    @apply btn bg-red-500 text-white shadow-card hover:-translate-y-0.5 hover:bg-red-600 hover:shadow-lift;
+  }
+
+  .btn-ghost {
+    @apply btn border border-ink-200 bg-white text-ink-800 hover:border-green-300 hover:bg-green-50 hover:text-green-800;
+  }
+
+  .card {
+    @apply rounded-3xl border border-ink-100 bg-white p-6 shadow-card;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[0.8rem] font-bold uppercase tracking-wider text-green-700;
+  }
+
+  .section {
+    @apply py-16 md:py-20;
+  }
+
+  .section-alt {
+    @apply bg-sand;
+  }
+
+  .prose-ar p:last-child,
+  .prose-fr p:last-child {
+    @apply mb-0;
+  }
+}
+
+/* Flag-inspired decorative rule */
+.flag-rule {
+  background: linear-gradient(
+    to left,
+    #0b7a3b 0%,
+    #0b7a3b 42%,
+    #ffffff 42%,
+    #ffffff 58%,
+    #d21034 58%,
+    #d21034 100%
+  );
+}
+
+/* Subtle radial glow used behind the hero */
+.hero-glow {
+  background:
+    radial-gradient(circle at 78% 22%, rgba(11, 122, 59, 0.14), transparent 46%),
+    radial-gradient(circle at 14% 78%, rgba(210, 16, 52, 0.1), transparent 44%),
+    #ffffff;
+}
+
+/* Faint repeating pattern for dark green bands */
+.pattern-green {
+  background-color: #075c2a;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.09) 1px, transparent 0),
+    radial-gradient(circle at 21px 21px, rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 40px 40px;
+}
+
+/* Very light dotted pattern for white bands */
+.pattern-light {
+  background-color: #ffffff;
+  background-image: radial-gradient(circle at 1px 1px, rgba(16, 22, 26, 0.07) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Diagonal decorative stripes */
+.stripes-red {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(210, 16, 52, 0.07) 0 10px,
+    transparent 10px 20px
+  );
+}
+
+/* Soft blurred blobs for depth */
+.blob-green {
+  background: radial-gradient(circle, rgba(18, 146, 74, 0.35), transparent 68%);
+  filter: blur(56px);
+}
+
+.blob-red {
+  background: radial-gradient(circle, rgba(210, 16, 52, 0.28), transparent 68%);
+  filter: blur(56px);
+}
+
+/* Thin gradient divider line */
+.rule-soft {
+  height: 1px;
+  background: linear-gradient(
+    to left,
+    transparent,
+    rgba(11, 122, 59, 0.35) 30%,
+    rgba(210, 16, 52, 0.35) 70%,
+    transparent
+  );
+}
+
+/* Hide scrollbar (horizontal chip rows on small screens) */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
