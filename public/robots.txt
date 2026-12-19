@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oussama-blidi-site.pages.dev/sitemap.xml

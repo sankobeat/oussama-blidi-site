@@ -52,6 +52,14 @@ export function IconArrowRight(props) {
   );
 }
 
+export function IconArrowUpRight(props) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" {...base} {...props}>
+      <path d="M7 17 17 7M8 7h9v9" />
+    </svg>
+  );
+}
+
 export function IconCheck(props) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" {...base} {...props}>

@@ -1,95 +1,101 @@
-# Ousama Blidi — الموقع الرسمي / Site officiel
+# Oussama Blidi — الموقع الشخصي / Journal personnel
 
-Personal blog and political programme site for Ousama Blidi.
-Bilingual **العربية (RTL) / Français (LTR)** with a live language switcher.
+A bilingual **العربية (RTL) / Français (LTR)** editorial website for Oussama Blidi, from Ksar El Boukhari, Médéa.
 
-Stack: **Vite + React 18 + React Router 6 + Tailwind CSS 3**. No backend yet.
+**Live:** https://oussama-blidi-site.pages.dev
 
-## Run it
+Built with **Vite + React 18 + React Router 7 + Tailwind CSS 3**, deployed as a static SPA on Cloudflare Pages.
+
+## Run
 
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # production bundle -> dist/
-npm run preview  # serve the build locally
+npm run build    # production build in dist/
+npm run preview  # preview the production build
+npm run deploy   # build + publish to Cloudflare Pages project oussama-blidi-site (master)
 ```
+
+The project is a static front-end. There is no server, database or tracking script.
+
+## Design direction
+
+- **Editorial and warm**, not a campaign template: warm ivory paper, deep pine green, clay red and restrained gold.
+- **Typography:** Amiri for Arabic display, Cormorant Garamond for French display and Latin accents, IBM Plex Sans Arabic for body/UI.
+- **Identity:** circular Arabic monogram, eight-point ornament, thin engraved rules, blueprint-like paper textures, editorial numbered sections.
+- **Motion:** soft rise/fade-up on the hero and IntersectionObserver scroll reveals elsewhere; all disabled under `prefers-reduced-motion`.
+- **Bilingual by design:** the header language switch updates `<html lang>`, `<html dir>`, page copy, document title, meta description and persisted choice (`localStorage` key `ob-lang`). Layouts use logical properties so both directions mirror correctly.
+- **Responsive:** checked at 320, 360, 390, 768, 1024, 1280 and 1440 px in both languages; mobile overlay menu with scroll lock and Escape close.
 
 ## Pages
 
 | Route | Description |
 |---|---|
-| `/` | Hero with portrait, pillars, latest posts, trust/testimonials, CTA |
-| `/parcours` | Bio, values, education + experience timelines |
-| `/programme` | Programme axes with concrete actions, beliefs, affiliations |
-| `/posts` | All positions/statements with category filters |
-| `/posts/:slug` | Single statement + related posts |
-| `/contact` | Contact form (client-side validation, not wired to a backend) |
+| `/` | Editorial hero, three verified facts, portrait card, featured writing, real Facebook comments, follow CTA |
+| `/parcours` | Biography, profile card, education and current-functions timelines |
+| `/posts` | Journal index (currently one verified post) |
+| `/posts/:slug` | Full post, translated version, original source link, real comments |
+| `/contact` | Verified Facebook contact channel, location and public profile card |
+| `/programme` | Redirects to `/parcours` (legacy URL) |
+| anything else | Bilingual 404 state |
 
-## Where to put real content
+## Verified content only
 
-Everything user-facing lives in two files — no component edits needed:
+The previous version contained provisional sample material. This version was rebuilt from the **publicly visible profile and public post only** (checked 19 December 2026).
 
-- **`src/i18n/translations.js`** — all UI text, in `ar` and `fr`. Every key must exist in both.
-- **`src/data/content.js`** — `posts[]`, `testimonials[]`, social links, hero stats.
+Source: https://www.facebook.com/people/Oussama-Blidi/61597407325403/
 
-### Portrait photo
+What is included:
 
-Drop the polished photo at **`public/portrait.jpg`**. The hero picks it up
-automatically; until then a styled placeholder renders in its place.
+- Current public roles shown on the profile: **Ingénieur d'État en statistique** (secteur de l'Intérieur et des collectivités locales) and **Membre de l'Assemblée populaire de wilaya**.
+- Public education/location information: sciences économiques, Université Yahia Farès de Médéa, promotion 2020; Ksar El Boukhari, Médéa.
+- Follower count read from the public profile at check time: **523** (`src/data/content.js → site.followers`, `translations.js` homepage/contact facts).
+- One public post: the **14 December 2026** congratulation to M. Hamza Chouihi. Arabic body text is reproduced from the expanded post; the French version is a translation. The permanent Facebook permalink is stored on the post and linked from the article.
+- Four comments published under that post by Abdou Boundouk, Houssem Ziane, Hicham Chinwi and Mustapha Chetouane. Arabic text is kept as written; French is translated.
 
-### Adding a post
+What was **removed on purpose** because it could not be verified as his:
 
-Append to `posts` in `src/data/content.js`:
+- the invented programme axes, values, political positions, sample statements and extra sample posts;
+- unverified gallery photos (`gallery-1/2/3.jpg` — removed from `public/`), placeholder email `contact@ousamablidi.dz`, fake Instagram/YouTube links;
+- the dummy contact form. The only contact route is the verified public Facebook profile.
+
+Only `public/portrait.jpg` remains as a photo. No claim should be added to the site unless it is traceable to Oussama's own public words or a reliable source.
+
+## Where to edit
+
+- **`src/data/content.js`** — `site` (official Facebook link, source permalink, follower count), `posts[]`, `comments[]`.
+- **`src/i18n/translations.js`** — all UI copy in both languages; every key should exist in `ar` and `fr`.
+- **`src/pages/`** — Home, About (`/parcours`), Posts, PostDetail, Contact.
+- **`src/components/`** — `Brand`, `Header`, `Footer`, `Reveal`, `Sections` (post cover, featured post, comments, follow CTA), `ui` (containers, buttons, headings, profile card), `Icons`.
+- **`src/styles/index.css` + `tailwind.config.js`** — theme tokens, fonts, textures, motion and reveal helper.
+
+### Adding a real post later
+
+Append an object to `posts` in `src/data/content.js`:
 
 ```js
 {
   id: "unique-id",
-  slug: "url-slug",                    // becomes /posts/url-slug
-  category: "congratulations",         // congratulations | plans | statements | events
-  date: "2026-07-01",
-  title:   { ar: "…", fr: "…" },
+  slug: "url-slug",
+  category: "congratulations", // mapped in translations.js → posts.categories
+  date: "YYYY-MM-DD",
+  source: "https://www.facebook.com/permalink.php?...", // public source
+  title: { ar: "…", fr: "…" },
   excerpt: { ar: "…", fr: "…" },
-  body:    { ar: ["para 1", "para 2"], fr: ["para 1", "para 2"] },
+  salutation: { ar: "…", fr: "…" },
+  body: { ar: ["…"], fr: ["…"] },
+  pullQuote: { ar: "…", fr: "…" },
+  signature: { ar: "…", fr: "…" },
 }
 ```
 
-### Adding a testimonial
+Add new categories to both languages. Only publish material that is actually public on his profile or supplied/approved by him.
 
-Append to `testimonials` in `src/data/content.js` — each needs `name`, `role`, `text`, both languages.
+## Deployment
 
-## Language / RTL behaviour
-
-`LanguageContext` owns `lang`, flips `document.documentElement.dir` between
-`rtl` and `ltr`, sets `lang`, and persists the choice in `localStorage`
-(key `ob-lang`). Default is Arabic.
-
-**RTL gotcha:** components should use logical Tailwind utilities
-(`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `border-s-*`) rather than
-`ml-*` / `left-*`, so the layout mirrors correctly in both directions.
-
-## Design system
-
-Tailwind theme extended in `tailwind.config.js`:
-
-- `green-*` — `#0b7a3b` (700) primary
-- `red-*` — `#d21034` (500) accent
-- `ink-*` — neutral text/border ramp
-- Fonts: `font-heading` → Noto Kufi Arabic, `font-body` → Cairo (loaded in `index.html`)
-- Component classes (`.btn-primary`, `.card`, `.eyebrow`, `.section`, `.flag-rule`,
-  `.hero-glow`) are defined in `src/styles/index.css`.
-
-## Still to do
-
-- [x] Real bio / education / experience from the Facebook profile
-- [x] `public/portrait.jpg` + 3 gallery photos
-- [x] One real Facebook comment in `testimonials`
-- [ ] Add more testimonials once they are publicly visible (login wall blocks the rest)
-- [ ] Replace the remaining sample posts and programme axes with real material
-- [ ] Backend for the contact form (plus spam protection)
-- [ ] Real social links in `src/data/content.js` → `site.socials`
-- [ ] SEO: per-page `<meta description>`, Open Graph tags, `sitemap.xml`
-
-## Note on content
-
-Current text is **provisional sample content** written for layout purposes only.
-It is not documentation of real positions and must be replaced before publishing.
+- GitHub: https://github.com/sankobeat/oussama-blidi-site (public repo, branch `master`)
+- Cloudflare Pages project: `oussama-blidi-site` (production branch `master`)
+- Live custom Pages URL: https://oussama-blidi-site.pages.dev
+- `public/_redirects`: SPA fallback so deep links such as `/posts/felicitations-hamza-chouihi` work directly.
+- `public/_headers`: security headers + long-lived caching for fingerprinted `/assets/*`.
+- `public/og-cover.jpg` (1200×630), `public/favicon.svg`, `public/robots.txt`, `public/sitemap.xml`, Open Graph/Twitter metadata in `index.html`.

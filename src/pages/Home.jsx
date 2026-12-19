@@ -1,304 +1,299 @@
-import { Link } from "react-router-dom";
 import { useLanguage } from "../i18n/LanguageContext";
-import { posts, testimonials, gallery, site } from "../data/content";
-import Portrait from "../components/Portrait";
-import { SectionTitle, PostCard, FeaturedQuote, Badge, formatDate } from "../components/ui";
+import { posts } from "../data/content";
+import Reveal from "../components/Reveal";
 import {
-  IconShield,
-  IconUsers,
-  IconSpark,
-  IconArrowLeft,
-  IconArrowRight,
-  IconCalendar,
-} from "../components/Icons";
+  ButtonLink,
+  Container,
+  Eyebrow,
+  Ornament,
+  ProfileCard,
+  SectionHeading,
+  cx,
+} from "../components/ui";
+import {
+  EchoesSection,
+  FeaturedPostCard,
+  FollowCta,
+} from "../components/Sections";
+import { IconArrowLeft, IconArrowRight } from "../components/Icons";
 
-export default function Home() {
+/* ---------------------------------- Hero ---------------------------------- */
+
+function Hero() {
   const { t, lang, isRTL } = useLanguage();
+  const isFr = lang === "fr";
   const Arrow = isRTL ? IconArrowLeft : IconArrowRight;
 
-  const [featured, ...rest] = posts;
-  const latest = rest.slice(0, 2);
-  const quote = testimonials[0];
-  const pillarIcons = [IconShield, IconSpark, IconUsers];
-  const statValues = [site.stats.graduated, site.stats.apw, site.stats.followers];
+  return (
+    <section className="relative isolate overflow-hidden bg-pine-950 text-paper-50">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_5%,rgba(191,153,91,0.24),transparent_46%)]" />
+        <div className="absolute -bottom-52 -left-24 size-[34rem] rounded-full bg-pine-600/25 blur-[130px]" />
+        <div className="absolute right-1/3 top-1/2 size-64 rounded-full bg-clay-500/[0.08] blur-[100px]" />
+        <div className="absolute inset-0 bg-blueprint-dark opacity-40 [mask-image:linear-gradient(to_bottom,black,transparent_90%)]" />
+        <div className="absolute -bottom-40 -right-16 h-[32rem] w-[32rem] rounded-full border border-gold-300/[0.09]" />
+        <div className="absolute -bottom-24 -right-6 h-[28rem] w-[28rem] rounded-full border border-gold-300/[0.07]" />
+        <Ornament className="absolute left-1/2 top-16 hidden h-24 w-24 text-gold-200/10 xl:block" />
+      </div>
+
+      <Container className="relative grid items-center gap-16 pb-28 pt-12 sm:pb-32 sm:pt-16 lg:min-h-[calc(100svh-81px)] lg:grid-cols-[1.12fr_.8fr] lg:gap-10 lg:pb-32 lg:pt-16 xl:gap-20">
+        <div className="relative z-10">
+          <div className="animate-rise motion-reduce:animate-none">
+            <Eyebrow light>{t.home.heroBadge}</Eyebrow>
+          </div>
+
+          <h1
+            className={cx(
+              "mt-5 animate-rise text-balance font-bold text-paper-50 [animation-delay:90ms] motion-reduce:animate-none",
+              isFr
+                ? "font-french text-[4.5rem] font-semibold leading-[0.98] sm:text-[6rem] lg:text-[6.8rem] xl:text-[7.6rem]"
+                : "font-display text-[5rem] leading-[1.12] sm:text-[6.6rem] lg:text-[7.1rem] xl:text-[8.1rem]"
+            )}
+          >
+            {t.meta.siteName}
+          </h1>
+
+          <p
+            className={cx(
+              "mt-4 max-w-xl animate-rise text-paper-50 [animation-delay:170ms] motion-reduce:animate-none",
+              isFr
+                ? "font-french text-[2.1rem] font-medium italic leading-[1.22] sm:text-[2.55rem]"
+                : "font-display text-[1.7rem] font-medium leading-[1.7] sm:text-[2rem]"
+            )}
+          >
+            {t.home.heroLine1}
+            <br />
+            <span className="text-gilded">{t.home.heroLine2}</span>
+          </p>
+
+          <div className="mt-6 flex animate-rise items-start gap-3 text-sm leading-7 text-gold-200/90 [animation-delay:220ms] motion-reduce:animate-none">
+            <Ornament className="mt-1 h-4 w-4 shrink-0" />
+            <span>{t.meta.role}</span>
+          </div>
+
+          <p className="mt-6 max-w-xl animate-rise text-[15px] leading-8 text-paper-100/70 [animation-delay:290ms] motion-reduce:animate-none sm:text-base sm:leading-9">
+            {t.home.heroLead}
+          </p>
+
+          <div className="mt-9 flex animate-rise flex-wrap items-center gap-3 [animation-delay:370ms] motion-reduce:animate-none">
+            <ButtonLink to={`/posts/${posts[0].slug}`} variant="light" size="lg">
+              {t.home.ctaPrimary}
+              <Arrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </ButtonLink>
+            <ButtonLink to="/parcours" variant="outlineLight" size="lg">
+              {t.home.ctaSecondary}
+            </ButtonLink>
+          </div>
+        </div>
+
+        <div className="relative mx-auto w-full max-w-[330px] animate-rise [animation-delay:240ms] motion-reduce:animate-none sm:max-w-[380px] lg:max-w-[420px]">
+          <Ornament className="pointer-events-none absolute -end-8 -top-10 h-28 w-28 animate-soft-spin text-gold-300/25 motion-reduce:animate-none sm:-end-12 sm:h-36 sm:w-36" />
+          <div
+            aria-hidden="true"
+            className="absolute -inset-3 rounded-[2.85rem] border border-gold-300/20 sm:-inset-4"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -start-6 -top-5 size-2.5 rounded-full bg-clay-400 shadow-[0_0_18px_rgba(213,118,102,0.7)] sm:-start-8"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute -end-6 -top-7 size-2 rounded-full bg-gold-200/80 shadow-[0_0_18px_rgba(234,215,173,0.65)]"
+          />
+
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] border border-gold-200/25 bg-pine-800 shadow-[0_48px_110px_-36px_rgba(0,0,0,0.86)]">
+            <img
+              src="/portrait.jpg"
+              alt={t.home.portraitAlt}
+              width="960"
+              height="959"
+              fetchpriority="high"
+              className="h-full w-full object-cover object-center brightness-[0.96] contrast-[1.02]"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-pine-950/80 via-transparent to-pine-950/[0.06]"
+            />
+            <span className="absolute end-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-pine-950/55 px-3.5 py-1.5 text-[11px] font-medium text-paper-100/90 backdrop-blur-md">
+              <span className="size-1.5 rounded-full bg-gold-300" />
+              {t.home.portraitTag}
+            </span>
+          </div>
+
+          <div className="absolute -bottom-9 -left-2 z-10 flex max-w-[88%] items-center gap-3.5 rounded-2xl border border-paper-50/10 bg-pine-900/95 p-4 pe-5 shadow-[0_25px_55px_-20px_rgba(0,0,0,0.82)] backdrop-blur-xl sm:-left-8">
+            <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-gold-300/15 bg-gold-300/[0.08] text-gold-200">
+              <Ornament className="h-6 w-6" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-[11px] font-medium leading-5 text-gold-200">
+                {t.meta.tagline}
+              </span>
+              <span
+                className={cx(
+                  "mt-0.5 block truncate text-paper-50",
+                  isFr
+                    ? "font-french text-[1.18rem] font-medium leading-[1.2]"
+                    : "font-display text-[1.05rem] font-medium leading-[1.6]"
+                )}
+              >
+                {t.home.portraitBadge}
+              </span>
+            </span>
+          </div>
+        </div>
+      </Container>
+    </section>
+  );
+}
+
+/* --------------------------------- Facts ---------------------------------- */
+
+function Facts() {
+  const { t, lang } = useLanguage();
+  const isFr = lang === "fr";
 
   return (
-    <>
-      {/* ================= HERO ================= */}
-      <section className="relative overflow-hidden border-b border-ink-100">
-        <div className="hero-glow absolute inset-0" aria-hidden="true" />
-        <div
-          className="blob-green absolute -top-24 -start-24 h-72 w-72 rounded-full"
-          aria-hidden="true"
-        />
-        <div
-          className="blob-red absolute -bottom-28 end-10 h-72 w-72 rounded-full"
-          aria-hidden="true"
-        />
-
-        <div className="container-page relative grid items-center gap-14 py-16 md:py-24 lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="animate-fade-up">
-            <p className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-white/70 px-4 py-2 text-xs font-bold text-green-800 backdrop-blur-sm">
-              <span className="h-2 w-2 rounded-full bg-red-500" aria-hidden="true" />
-              {t.home.heroBadge}
-            </p>
-
-            <h1 className="mt-6 text-4xl font-bold leading-[1.15] text-ink-900 md:text-6xl">
-              {t.home.heroTitleA}{" "}
-              <span className="relative inline-block text-green-700">
-                {t.home.heroTitleHighlight}
-                <svg
-                  viewBox="0 0 200 12"
-                  className="absolute -bottom-2 start-0 h-3 w-full text-red-500/70"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M2 8c40-5 80-5 120-3s50 2 76-1"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="4"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>{" "}
-              {t.home.heroTitleB}
-            </h1>
-
-            <p className="mt-8 max-w-xl text-base leading-relaxed text-ink-500 md:text-lg">
-              {t.home.heroLead}
-            </p>
-
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Link to="/programme" className="btn-primary">
-                {t.home.heroCtaPrimary}
-                <Arrow className="h-4 w-4" />
-              </Link>
-              <Link to="/parcours" className="btn-ghost">
-                {t.home.heroCtaSecondary}
-              </Link>
-            </div>
-
-            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-ink-100 pt-7">
-              {t.home.heroStats.map((label, i) => (
-                <div key={i} className="border-s-2 border-green-200 ps-4 first:border-s-0 first:ps-0">
-                  <dt className="font-heading text-3xl font-bold leading-none text-green-700">
-                    {statValues[i]}
-                  </dt>
-                  <dd className="mt-2 text-[0.7rem] leading-snug text-ink-400">{label}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="relative animate-fade-up">
-            <Portrait alt={t.home.heroPhotoAlt} placeholder={t.home.heroPhotoPlaceholder} />
-          </div>
-        </div>
-      </section>
-
-      {/* ================= PILLARS ================= */}
-      <section className="pattern-green section">
-        <div className="container-page">
-          <SectionTitle
-            center
-            dark
-            eyebrow={t.home.pillarsTitle}
-            title={t.home.pillarsTitle}
-            lead={t.home.pillarsLead}
-          />
-
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
-            {t.home.pillars.map((p, i) => {
-              const Icon = pillarIcons[i] ?? IconShield;
-              return (
-                <article
-                  key={i}
-                  className="group relative overflow-hidden rounded-3xl border border-white/15 bg-green-900/40 p-7 text-center backdrop-blur-sm transition-transform duration-300 hover:-translate-y-1.5"
-                >
-                  <span
-                    className="absolute -top-6 -end-6 font-heading text-6xl font-bold text-white/5"
-                    aria-hidden="true"
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-
-                  <span className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-white/10 text-green-100 ring-1 ring-white/10">
-                    <Icon className="h-8 w-8" />
-                  </span>
-                  <h3 className="mt-5 text-lg font-bold text-white">{p.title}</h3>
-                  <span
-                    className="mx-auto mt-3 block h-0.5 w-10 rounded-full bg-red-500"
-                    aria-hidden="true"
-                  />
-                  <p className="mt-4 text-sm leading-relaxed text-green-50/80">{p.text}</p>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ================= FEATURED POST + LATEST ================= */}
-      <section className="pattern-light section border-y border-ink-100">
-        <div className="container-page">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <SectionTitle
-              eyebrow={t.posts.title}
-              title={t.home.latestTitle}
-              lead={t.home.latestLead}
-            />
-            <Link
-              to="/posts"
-              className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-white px-4 py-2 text-sm font-bold text-green-700 transition-colors hover:border-green-400 hover:bg-green-50"
-            >
-              {t.common.allPosts}
-              <Arrow className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            {/* big featured card */}
-            <article className="group relative overflow-hidden rounded-3xl border border-ink-100 bg-white shadow-card transition-shadow duration-300 hover:shadow-lift">
-              <Link to={`/posts/${featured.slug}`} className="block">
-                <div className="relative overflow-hidden">
-                  <img
-                    src={featured.image}
-                    alt={featured.title[lang]}
-                    className="aspect-[16/11] w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <span
-                    className="absolute inset-x-0 bottom-0 h-1.5 flag-rule"
-                    aria-hidden="true"
-                  />
-                  <span className="absolute top-4 start-4">
-                    <Badge tone="red">{t.posts.categories[featured.category]}</Badge>
-                  </span>
-                </div>
-
-                <div className="p-7">
-                  <span className="inline-flex items-center gap-1.5 text-xs text-ink-400">
-                    <IconCalendar className="h-4 w-4" />
-                    {formatDate(featured.date, lang)}
-                  </span>
-                  <h3 className="mt-3 text-xl font-bold leading-snug text-ink-900 transition-colors group-hover:text-green-800 md:text-2xl">
-                    {featured.title[lang]}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-500">
-                    {featured.excerpt[lang]}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-green-700">
-                    {t.common.readPost}
-                    <Arrow className="h-4 w-4" />
-                  </span>
-                </div>
-              </Link>
-            </article>
-
-            {/* two stacked cards */}
-            <div className="flex flex-col gap-6">
-              {latest.map((post) => (
-                <PostCard key={post.id} post={post} />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= WHAT PEOPLE SAY ================= */}
-      <section className="stripes-red section border-b border-red-100 bg-red-50">
-        <div className="container-page">
-          <SectionTitle
-            center
-            eyebrow={t.home.trustTitle}
-            title={t.home.trustTitle}
-            lead={t.home.trustLead}
-          />
-
-          <div className="mt-10">
-            <FeaturedQuote
-              item={quote}
-              ctaLabel={t.home.trustCta}
-              ctaHref={site.facebook}
-            />
-          </div>
-
-          <p className="mt-6 text-center text-xs text-red-700/60">{t.home.trustNote}</p>
-
-          <div className="mt-4 text-center">
-            <a
-              href={site.facebook}
-              target="_blank"
-              rel="noreferrer noopener"
-              className="inline-flex items-center gap-2 text-sm font-bold text-red-700 underline decoration-red-300 underline-offset-4 transition-colors hover:text-red-900"
-            >
-              {t.home.trustCta}
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= GALLERY ================= */}
-      <section className="section border-b border-ink-100">
-        <div className="container-page">
-          <SectionTitle
-            center
-            eyebrow={t.home.galleryTitle}
-            title={t.home.galleryTitle}
-            lead={t.home.galleryLead}
-          />
-
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {gallery.map((img, i) => (
-              <figure
-                key={i}
-                className="group relative aspect-[4/3] overflow-hidden rounded-3xl border border-ink-100 bg-ink-100 shadow-card"
+    <section aria-label={t.home.intro.sheetTitle} className="border-b border-pine-900/[0.08] bg-paper-100">
+      <Container>
+        <div className="grid sm:grid-cols-3">
+          {t.home.facts.map((fact, index) => {
+            const numeric = /^[0-9]+$/.test(fact.value);
+            return (
+              <Reveal
+                key={fact.label}
+                delay={index * 90}
+                className={cx(
+                  "flex flex-col items-center gap-2 px-4 py-8 text-center sm:py-10",
+                  index > 0 &&
+                    "border-t border-pine-900/[0.08] sm:border-t-0 sm:border-s sm:border-pine-900/[0.08]"
+                )}
               >
-                <img
-                  src={img.src}
-                  alt={img.alt[lang]}
-                  loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
                 <span
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-green-900/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                  aria-hidden="true"
-                />
-                <span
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1 flag-rule"
-                  aria-hidden="true"
-                />
-              </figure>
-            ))}
-          </div>
+                  className={cx(
+                    "text-pine-950",
+                    numeric
+                      ? "font-french text-[3.1rem] font-semibold leading-none"
+                      : isFr
+                        ? "font-french text-[2.85rem] font-semibold leading-none"
+                        : "font-display text-[2.35rem] font-bold leading-[1.35]"
+                  )}
+                >
+                  {fact.value}
+                </span>
+                <span className="text-[13px] leading-6 text-ink-500">{fact.label}</span>
+              </Reveal>
+            );
+          })}
         </div>
-      </section>
+      </Container>
+    </section>
+  );
+}
 
-      {/* ================= CTA ================= */}
-      <section className="pattern-green relative overflow-hidden">
-        <div
-          className="blob-red absolute -bottom-20 -end-10 h-64 w-64 rounded-full"
-          aria-hidden="true"
-        />
-        <div className="container-page relative flex flex-col items-center gap-6 py-20 text-center">
-          <span
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-bold text-green-50"
-          >
-            <span className="h-2 w-2 rounded-full bg-red-400" aria-hidden="true" />
-            {t.meta.tagline}
-          </span>
+/* --------------------------------- Intro ---------------------------------- */
 
-          <h2 className="max-w-2xl text-3xl font-bold text-white md:text-4xl">
-            {t.home.ctaTitle}
-          </h2>
-          <p className="max-w-xl text-sm text-green-50/80">{t.home.ctaLead}</p>
+function Intro() {
+  const { t, lang, isRTL } = useLanguage();
+  const isFr = lang === "fr";
+  const Arrow = isRTL ? IconArrowLeft : IconArrowRight;
 
-          <Link to="/contact" className="btn-accent mt-2">
-            {t.common.contactMe}
-            <Arrow className="h-4 w-4" />
-          </Link>
+  return (
+    <section className="relative overflow-hidden bg-paper-50 py-24 sm:py-28 lg:py-32">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 bottom-10 size-80 rounded-full bg-gold-300/15 blur-[100px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[-4rem] top-20 hidden h-56 w-56 rounded-full border border-pine-900/[0.055] lg:block"
+      />
+      <Container className="relative">
+        <div className="grid items-start gap-14 lg:grid-cols-[1.04fr_.82fr] lg:gap-20">
+          <Reveal>
+            <Eyebrow>{t.home.intro.eyebrow}</Eyebrow>
+            <h2
+              className={cx(
+                "mt-4 text-balance text-[2.1rem] font-bold text-pine-950 sm:text-[2.75rem] lg:text-[3.3rem]",
+                isFr ? "leading-[1.05]" : "leading-[1.5]"
+              )}
+            >
+              {t.home.intro.title}
+            </h2>
+
+            <div className="mt-6 space-y-4 text-[15px] leading-8 text-ink-500 sm:text-base sm:leading-9">
+              <p>{t.home.intro.p1}</p>
+              <p>{t.home.intro.p2}</p>
+            </div>
+
+            <div className="mt-8">
+              <ButtonLink to="/parcours" variant="primary" size="md">
+                {t.home.intro.cta}
+                <Arrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </ButtonLink>
+            </div>
+          </Reveal>
+
+          <Reveal delay={120}>
+            <ProfileCard />
+          </Reveal>
         </div>
-      </section>
+      </Container>
+    </section>
+  );
+}
+
+/* -------------------------------- Writing --------------------------------- */
+
+function Writing() {
+  const { t, lang, isRTL } = useLanguage();
+  const isFr = lang === "fr";
+  const Arrow = isRTL ? IconArrowLeft : IconArrowRight;
+
+  return (
+    <section className="relative isolate overflow-hidden bg-pine-950 py-24 text-paper-50 sm:py-28 lg:py-32">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_5%,rgba(191,153,91,0.16),transparent_45%)]" />
+        <div className="absolute inset-0 bg-blueprint-dark opacity-25 [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
+        <Ornament className="absolute -bottom-20 -left-16 h-80 w-80 text-paper-50/[0.035]" />
+      </div>
+
+      <Container className="relative">
+        <Reveal>
+          <SectionHeading
+            light
+            eyebrow={t.home.writing.eyebrow}
+            title={t.home.writing.title}
+            lead={t.home.writing.lead}
+            action={
+              <ButtonLink to="/posts" variant="outlineLight" size="md">
+                {t.home.writing.cta}
+                <Arrow className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </ButtonLink>
+            }
+          />
+        </Reveal>
+
+        {posts.length > 0 && (
+          <Reveal delay={120} className="mt-12">
+            <FeaturedPostCard post={posts[0]} />
+          </Reveal>
+        )}
+      </Container>
+    </section>
+  );
+}
+
+/* --------------------------------- Page ----------------------------------- */
+
+export default function Home() {
+  return (
+    <>
+      <Hero />
+      <Facts />
+      <Intro />
+      <Writing />
+      <EchoesSection />
+      <FollowCta />
     </>
   );
 }
